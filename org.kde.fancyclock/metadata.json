@@ -1,21 +1,23 @@
 {
-    "KPlugin": {
-        "Authors": [
-            {
-                "Email": "tjaartblig@gmail.com",
-                "Name": "Tjaart Blignaut"
-            }
-        ],
-        "Category": "Date and Time",
-        "Description": "A nice looking clock",
-        "Icon": "clock",
-        "Id": "org.kde.fancyclock",
-        "License": "GPL",
-        "Name": "Fancy Clock",
-        "KPackageStructure": "Plasma/Applet",
-        "Version": "6.1",
-        "Website": "plasma.kde.org"
-    },
-    "X-KDE-ParentApp": "",
-    "X-Plasma-API-Minimum-Version": "6.0"
+	"KPlugin": {
+		"Name": "Fancy Clock",
+		"Description": "A modern, customizable clock and date plasmoid",
+		"Icon": "preferences-desktop-time",
+		"Version": "1.1",
+		"Id": "org.kde.fancyclock",
+		"License": "GPL-2.0-or-later",
+		"Website": "https://github.com/tjaart/plasma-fancy-clock",
+		"Authors": [
+			{
+				"Name": "Tjaart Blignaut",
+				"Email": "tjaartblig@gmail.com"
+			}
+		],
+		"KPackageStructure": "Plasma/Applet",
+		"Category": "Utilities",
+		"X-KDE-ParentApp": "",
+		"X-Plasma-API": "4.0",
+		"X-Plasma-API-Minimum-Version": "6.6",
+		"X-Plasma-EnabledByDefault": true
+	}
 }
