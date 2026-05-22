@@ -95,7 +95,6 @@ PlasmoidItem {
 
 			opacity: root.timeOpacity
 
-			// 🔥 FIX COLORE
 			color: root.useSystemColorForTime ? Kirigami.Theme.textColor : root.cfgTimeColor
 
 			Layout.alignment: Qt.AlignHCenter
@@ -115,7 +114,6 @@ PlasmoidItem {
 
 			opacity: root.dateOpacity
 
-			// 🔥 FIX COLORE
 			color: root.useSystemColorForDate ? Kirigami.Theme.textColor : root.cfgDateColor
 
 			Layout.alignment: Qt.AlignHCenter

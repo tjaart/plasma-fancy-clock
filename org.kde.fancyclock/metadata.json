@@ -2,7 +2,7 @@
 	"KPlugin": {
 		"Name": "Fancy Clock",
 		"Description": "A modern, customizable clock and date plasmoid",
-		"Icon": "preferences-desktop-time",
+		"Icon": "clock",
 		"Version": "1.1",
 		"Id": "org.kde.fancyclock",
 		"License": "GPL-2.0-or-later",
@@ -17,7 +17,7 @@
 		"Category": "Utilities",
 		"X-KDE-ParentApp": "",
 		"X-Plasma-API": "4.0",
-		"X-Plasma-API-Minimum-Version": "6.6",
+		"X-Plasma-API-Minimum-Version": "6.0",
 		"X-Plasma-EnabledByDefault": true
 	}
 }
