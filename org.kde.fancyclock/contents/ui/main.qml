@@ -81,66 +81,76 @@ PlasmoidItem {
 		spacing: 10
 		width: root.width
 
-		PlasmaComponents.Label {
-			id: timeLabel
+		Item {
 			visible: root.enableTimeDisplay
-
-			text: Qt.locale().toString(dataSource.data.Local.DateTime, timeFormat)
-
-			font.pixelSize: root.widgetWidth / timeFontSize
-			font.family: root.useSystemFontForTime ? Kirigami.Theme.defaultFont.family : textTimeFont.family
-			font.italic: root.useSystemFontForTime ? Kirigami.Theme.defaultFont.italic : textTimeFont.italic
-			font.weight: root.useSystemFontForTime ? Kirigami.Theme.defaultFont.weight : textTimeFont.weight
-			font.letterSpacing: root.timeLetterSpacing
-
-			opacity: root.timeOpacity
-
-			color: root.useSystemColorForTime ? Kirigami.Theme.textColor : root.cfgTimeColor
-
 			Layout.alignment: Qt.AlignHCenter
+			implicitWidth: timeLabel.implicitWidth
+			implicitHeight: timeLabel.implicitHeight
+
+			DropShadow {
+				anchors.fill: timeLabel
+				horizontalOffset: 3
+				verticalOffset: 3
+				radius: 8.0
+				samples: 17
+				color: "#80000000"
+				source: timeLabel
+				visible: root.enableTimeDisplay && root.enableTimeShadow
+				opacity: root.timeOpacity
+			}
+
+			PlasmaComponents.Label {
+				id: timeLabel
+				visible: root.enableTimeDisplay
+
+				text: Qt.locale().toString(dataSource.data.Local.DateTime, timeFormat)
+
+				font.pixelSize: root.widgetWidth / timeFontSize
+				font.family: root.useSystemFontForTime ? Kirigami.Theme.defaultFont.family : textTimeFont.family
+				font.italic: root.useSystemFontForTime ? Kirigami.Theme.defaultFont.italic : textTimeFont.italic
+				font.weight: root.useSystemFontForTime ? Kirigami.Theme.defaultFont.weight : textTimeFont.weight
+				font.letterSpacing: root.timeLetterSpacing
+
+				opacity: root.timeOpacity
+
+				color: root.useSystemColorForTime ? Kirigami.Theme.textColor : root.cfgTimeColor
+			}
 		}
 
-		PlasmaComponents.Label {
-			id: dateLabel
+		Item {
 			visible: root.enableDateDisplay
-
-			text: Qt.locale().toString(dataSource.data.Local.DateTime, dateFormat)
-
-			font.pixelSize: root.widgetWidth / dateFontSize
-			font.family: root.useSystemFontForDate ? Kirigami.Theme.defaultFont.family : textDateFont.family
-			font.italic: root.useSystemFontForDate ? Kirigami.Theme.defaultFont.italic : textDateFont.italic
-			font.weight: root.useSystemFontForDate ? Kirigami.Theme.defaultFont.weight : textDateFont.weight
-			font.letterSpacing: root.dateLetterSpacing
-
-			opacity: root.dateOpacity
-
-			color: root.useSystemColorForDate ? Kirigami.Theme.textColor : root.cfgDateColor
-
 			Layout.alignment: Qt.AlignHCenter
-		}
+			implicitWidth: dateLabel.implicitWidth
+			implicitHeight: dateLabel.implicitHeight
 
-		DropShadow {
-			anchors.fill: timeLabel
-			horizontalOffset: 3
-			verticalOffset: 3
-			radius: 8.0
-			samples: 17
-			color: "#80000000"
-			source: timeLabel
-			visible: enableTimeDisplay && enableTimeShadow
-			opacity: timeOpacity
-		}
+			DropShadow {
+				anchors.fill: dateLabel
+				horizontalOffset: 3
+				verticalOffset: 3
+				radius: 8.0
+				samples: 17
+				color: "#80000000"
+				source: dateLabel
+				visible: root.enableDateDisplay && root.enableDateShadow
+				opacity: root.dateOpacity
+			}
 
-		DropShadow {
-			anchors.fill: dateLabel
-			horizontalOffset: 3
-			verticalOffset: 3
-			radius: 8.0
-			samples: 17
-			color: "#80000000"
-			source: dateLabel
-			visible: enableDateDisplay && enableDateShadow
-			opacity: dateOpacity
+			PlasmaComponents.Label {
+				id: dateLabel
+				visible: root.enableDateDisplay
+
+				text: Qt.locale().toString(dataSource.data.Local.DateTime, dateFormat)
+
+				font.pixelSize: root.widgetWidth / dateFontSize
+				font.family: root.useSystemFontForDate ? Kirigami.Theme.defaultFont.family : textDateFont.family
+				font.italic: root.useSystemFontForDate ? Kirigami.Theme.defaultFont.italic : textDateFont.italic
+				font.weight: root.useSystemFontForDate ? Kirigami.Theme.defaultFont.weight : textDateFont.weight
+				font.letterSpacing: root.dateLetterSpacing
+
+				opacity: root.dateOpacity
+
+				color: root.useSystemColorForDate ? Kirigami.Theme.textColor : root.cfgDateColor
+			}
 		}
 	}
 }
