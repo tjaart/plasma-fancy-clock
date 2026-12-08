@@ -3,7 +3,7 @@
 		"Name": "Fancy Clock",
 		"Description": "A modern, customizable clock and date plasmoid",
 		"Icon": "clock",
-		"Version": "1.1",
+		"Version": "1.2",
 		"Id": "org.kde.fancyclock",
 		"License": "GPL-2.0-or-later",
 		"Website": "https://github.com/tjaart/plasma-fancy-clock",
