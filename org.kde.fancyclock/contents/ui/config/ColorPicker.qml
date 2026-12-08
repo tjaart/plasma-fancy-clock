@@ -18,60 +18,53 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>
  */
 
-import QtQuick 2.2
+import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QtControls
-import QtQuick.Dialogs as QtDialogs
-import org.kde.kcmutils as KCM
-
+import QtQuick.Dialogs
 
 
 Item {
     id: colorPicker
-    
-     property var chosenColor: colorDialog.selectedColor
-    //
-    width: childrenRect.width
-    height: childrenRect.height
-    Layout.alignment: Qt.AlignVCenter
 
-    QtDialogs.ColorDialog {
-        id: colorDialog
-        options: QtDialogs.ColorDialog.ShowAlphaChannel
+	property color chosenColor: "white"
 
+	signal colorChanged(color newColor)
 
+	width: childrenRect.width
+	height: childrenRect.height
+	Layout.alignment: Qt.AlignVCenter
 
+	ColorDialog {
+		id: colorDialog
+		options: ColorDialog.ShowAlphaChannel
 
+		onAccepted: {
+			colorPicker.chosenColor = selectedColor
+			colorPicker.colorChanged(selectedColor)
+		}
+	}
 
+	Rectangle {
+		id: preview
+		color: colorPicker.chosenColor
+		radius: width / 2
+		height: 20
+		width: height
+		opacity: enabled ? 1 : 0.5
 
-    }
-    //
-    // QtDialogs.ColorDialog {
-    //         id: colorDialog
-    //
-    //
-    //
-    //     }
-    Rectangle {
-        color: colorDialog.selectedColor
-        radius: width / 2
-        height: 20
-        width: height
-        opacity: enabled ? 1 : 0.5
-        border {
-            width: mouseArea.containsMouse ? 3 : 1
-            color: Qt.darker(colorDialog.selectedColor, 1.5)
-        }
+		border.width: mouseArea.containsMouse ? 3 : 1
+		border.color: Qt.darker(preview.color, 1.5)
+	}
 
+	MouseArea {
+		id: mouseArea
+		anchors.fill: parent
+		hoverEnabled: true
 
-    }
-    //
-    MouseArea {
-        id: mouseArea
-        anchors.fill: parent
-        hoverEnabled: true
-        onClicked: {
-            colorDialog.open()
-        }
-    }
+		onClicked: {
+			colorDialog.selectedColor = colorPicker.chosenColor
+			colorDialog.open()
+		}
+	}
 }
